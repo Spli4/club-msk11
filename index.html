@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LEVEL UP Cyber Club | Аренда ПК и Академия киберспорта</title>
+
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --bg-dark: #0a0a0b;
+            --bg-card: #111113;
+            --accent: #9333ea;
+            --accent2: #3b82f6;
+            --text-light: #f3f4f6;
+            --border-color: #222;
+        }
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Exo 2', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1,h2,h3,h4,h5,h6 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
+
+        /* навигация */
+        .navbar { background: rgba(0,0,0,.85); backdrop-filter: blur(8px); }
+        .navbar-brand { font-weight: 700; font-size: 1.6rem; }
+        .nav-link { font-weight: 600; margin-left: 1rem; transition: color .3s; }
+        .nav-link:hover { color: var(--accent); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23000000" fill-opacity="0.2" d="M0,224L48,218.7C96,213,192,203,288,197.3C384,192,480,192,576,186.7C672,181,768,171,864,165.3C960,160,1056,160,1152,165.3C1248,171,1344,181,1392,186.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom no-repeat;
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero h1 { font-size: 4rem; }
+        .hero p { font-size: 1.4rem; }
+
+        /* карточки */
+        .card-price {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            height: 100%;
+            transition: transform .3s, box-shadow .3s;
+        }
+        .card-price:hover { transform: translateY(-7px); box-shadow: 0 0 25px var(--accent); }
+        .price { font-size: 2rem; font-weight: 700; color: var(--accent); }
+
+        /* секции */
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* тренеры */
+        .coach-card {
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+        }
+        .coach-card h5 { color: var(--accent2); }
+
+        /* footer */
+        footer { background: #000; font-size: .9rem; }
+
+        /* анимации */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn .6s ease forwards; }
+    </style>
+</head>
+<body>
+<!-- ========= NAVBAR ========= -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top px-3">
+    <div class="container">
+        <a class="navbar-brand" href="#">LEVEL UP</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('home')">Главная</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('rent')">Аренда ПК</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('academy')">Академия</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('coaches')">Тренеры</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('contact')">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ========= HERO / HOME ========= -->
+<section id="home" class="section active">
+    <div class="hero">
+        <div class="hero-content text-white">
+            <h1 class="display-1 fw-bold">LEVEL UP Cyber Club</h1>
+            <p class="lead mb-4">Мощные ПК, VIP-зоны, профессиональные тренеры и киберспортивные турниры – в одном месте</p>
+            <button class="btn btn-light btn-lg" onclick="showSection('rent')">Забронировать ПК</button>
+            <button class="btn btn-outline-light btn-lg ms-3" onclick="showSection('academy')">Записаться в академию</button>
+        </div>
+    </div>
+    <div class="container py-5">
+        <div class="row g-4 text-center">
+            <div class="col-md-4"><div class="card-price"><i class="bi bi-cpu fs-1 text-info"></i><h5 class="mt-3">Топовое железо</h5><p>RTX 4070, 7800X3D, 32 ГБ ОЗУ, 360 Гц мониторы</p></div></div>
+            <div class="col-md-4"><div class="card-price"><i class="bi bi-shield-check fs-1 text-success"></i><h5 class="mt-3">Безопасная среда</h5><p>Видеонаблюдение, администратор-модератор, возрастные ограничения</p></div></div>
+            <div class="col-md-4"><div class="card-price"><i class="bi bi-trophy fs-1 text-warning"></i><h5 class="mt-3">Киберспорт</h5><p>Регулярные турниры, лиги, академия и индивидуальные тренировки</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========= АРЕНДА ПК ========= -->
+<section id="rent" class="section container py-5">
+    <h2 class="mb-4">Аренда игровых мест</h2>
+    <div class="row g-4">
+        <!-- Standard -->
+        <div class="col-lg-4">
+            <div class="card-price text-center">
+                <h4>Standard</h4>
+                <div class="price my-2">250 ₽ / час</div>
+                <ul class="list-unstyled"><li>RTX 4060 | 24" 165 Гц</li><li>HyperX клавиатура + мышь</li><li>SteelSeries наушники</li></ul>
+                <button class="btn btn-outline-light w-100 mt-3" onclick="selectTariff('Standard',250)">Выбрать</button>
+            </div>
+        </div>
+        <!-- VIP -->
+        <div class="col-lg-4">
+            <div class="card-price text-center position-relative">
+                <span class="position-absolute top-0 start-50 translate-middle badge bg-warning text-dark px-3 py-2">VIP</span>
+                <h4>VIP</h4>
+                <div class="price my-2">350 ₽ / час</div>
+                <ul class="list-unstyled"><li>RTX 4070 | 27" 240 Гц</li><li>Кресло DXRacer</li><li>SSD 1 ТБ + премиум-периферия</li></ul>
+                <button class="btn btn-light w-100 mt-3" onclick="selectTariff('VIP',350)">Выбрать</button>
+            </div>
+        </div>
+        <!-- PS5 -->
+        <div class="col-lg-4">
+            <div class="card-price text-center">
+                <h4>PS5 Zone</h4>
+                <div class="price my-2">300 ₽ / час</div>
+                <ul class="list-unstyled"><li>2× DualSense</li><li>55" OLED 4К</li><li>Эксклюзивы и FIFA</li></ul>
+                <button class="btn btn-outline-light w-100 mt-3" onclick="selectTariff('PS5',300)">Выбрать</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Безлимитные абонементы -->
+    <div class="mt-5">
+        <h5>Безлимитные абонементы</h5>
+        <div class="row text-center g-3">
+<div class="col-md-3"><div class="card-price"><h6>3 часа</h6><div class="price">700 ₽</div></div></div>
+            <div class="col-md-3"><div class="card-price"><h6>5 часов</h6><div class="price">1 000 ₽</div></div></div>
+            <div class="col-md-3"><div class="card-price"><h6>Ночь (00-06)</h6><div class="price">1 200 ₽</div></div></div>
+            <div class="col-md-3"><div class="card-price"><h6>Сутки</h6><div class="price">2 500 ₽</div></div></div>
+        </div>
+    </div>
+
+    <!-- Калькулятор -->
+    <div class="mt-5">
+        <h5>Калькулятор стоимости</h5>
+        <div class="row g-3 align-items-center">
+            <div class="col-auto"><label class="form-label">Тариф:</label></div>
+            <div class="col-auto">
+                <select id="calcTariff" class="form-select" onchange="calc()">
+                    <option value="250">Standard (250 ₽/ч)</option>
+                    <option value="350">VIP (350 ₽/ч)</option>
+                    <option value="300">PS5 (300 ₽/ч)</option>
+                </select>
+            </div>
+            <div class="col-auto"><label class="form-label">Часы:</label></div>
+            <div class="col-auto"><input type="number" id="calcHours" class="form-control" value="1" min="1" oninput="calc()"></div>
+            <div class="col-auto"><span id="calcResult" class="price">250 ₽</span></div>
+        </div>
+    </div>
+
+    <!-- Онлайн-бронирование -->
+    <div class="mt-5">
+        <h5>Онлайн-бронирование</h5>
+        <form onsubmit="saveRent(event)" class="row g-3">
+            <div class="col-md-4"><input class="form-control" name="name" placeholder="Имя" required></div>
+            <div class="col-md-4"><input class="form-control" name="phone" placeholder="Телефон" type="tel" required></div>
+            <div class="col-md-4"><input class="form-control" name="date" type="date" required></div>
+            <div class="col-md-4">
+                <select class="form-select" name="tariff" required>
+                    <option value="">Выберите тариф</option>
+                    <option>Standard</option>
+                    <option>VIP</option>
+                    <option>PS5</option>
+                </select>
+            </div>
+            <div class="col-md-4"><input class="form-control" name="timeStart" type="time" placeholder="Время (с)" required></div>
+            <div class="col-md-4"><input class="form-control" name="hours" type="number" min="1" placeholder="Кол-во часов" required></div>
+            <div class="col-12"><button type="submit" class="btn btn-light">Отправить бронь</button></div>
+        </form>
+        <div id="rentConfirm" class="mt-2 text-success"></div>
+    </div>
+</section>
+
+<!-- ========= АКАДЕМИЯ ========= -->
+<section id="academy" class="section container py-5">
+    <h2 class="mb-4">Академия киберспорта</h2>
+    <p class="mb-4">Индивидуальные и групповые тренировки по Fortnite, CS2, Dota 2, Valorant. От новичка до участия в турнирах.</p>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card-price">
+                <h5>Групповая тренировка</h5>
+                <ul><li>2 часа | до 4 человек</li><li>Разбор реплеев, механика, команда</li></ul>
+                <div class="price">600 ₽ / чел</div>
+                <button class="btn btn-outline-light mt-3" onclick="openAcademyForm('group')">Записаться</button>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card-price">
+                <h5>Индивидуальная тренировка</h5>
+                <ul><li>1 час | 1 на 1 с тренером</li><li>Персональный план, анализ матчей</li></ul>
+                <div class="price">1 200 ₽ / час</div>
+                <button class="btn btn-light mt-3" onclick="openAcademyForm('individual')">Записаться</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- форма академии -->
+    <div class="mt-5" id="academyForm" style="display:none;">
+        <h5>Оставить заявку в академию</h5>
+        <form onsubmit="saveAcademy(event)" class="row g-3">
+<div class="col-md-4"><input class="form-control" name="aName" placeholder="Имя" required></div>
+            <div class="col-md-4"><input class="form-control" name="aPhone" placeholder="Телефон" type="tel" required></div>
+            <div class="col-md-4">
+                <select class="form-select" name="aGame" required>
+                    <option value="">Выберите игру</option>
+                    <option>CS2</option>
+                    <option>Dota 2</option>
+                    <option>Fortnite</option>
+                    <option>Valorant</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <select class="form-select" name="aFormat" required>
+                    <option value="">Формат</option>
+                    <option value="group">Групповая (600 ₽/2 ч)</option>
+                    <option value="individual">Индивидуальная (1 200 ₽/1 ч)</option>
+                </select>
+            </div>
+            <div class="col-md-6"><input class="form-control" name="aDate" type="date" required></div>
+            <div class="col-12"><button type="submit" class="btn btn-light">Отправить</button></div>
+        </form>
+        <div id="academyConfirm" class="mt-2 text-success"></div>
+    </div>
+</section>
+
+<!-- ========= ТРЕНЕРЫ ========= -->
+<section id="coaches" class="section container py-5">
+    <h2 class="mb-4">Наши тренеры</h2>
+    <div class="coach-card">
+        <h5><i class="bi bi-controller text-info"></i> Артём «SharT» – наставник по Counter-Strike 2</h5>
+        <p>Действующий игрок уровня Global Elite, более 5 лет опыта в киберспорте. Проводит индивидуальные и групповые тренировки: стрельба, мувмент, тактика на картах, командные раскладки. Помогает с выбором прицелов, настройкой мыши и конфига. Подготовил 30+ учеников к участию в любительских турнирах.</p>
+    </div>
+    <div class="coach-card">
+        <h5><i class="bi bi-sword text-warning"></i> Дарья «DorA» – эксперт по Dota 2</h5>
+        <p>Рейтинг Immortal, опыт работы аналитиком на турнирах. Углубленный разбор драфта, экономики, позиционирования и микроконтроля. Обучает командной игре, синергии героев и правильному принятию решений в стрессовых ситуациях. Создает индивидуальные планы развития для каждого ученика.</p>
+    </div>
+    <div class="coach-card">
+        <h5><i class="bi bi-lightning text-success"></i> Иван «FrostBuild» – тренер по Fortnite</h5>
+        <p>Champion-лига, участник международных квалификаций. Специализируется на билдах, редактинге и аиме. Помогает оптимизировать бинды, настроить HUD и разобраться в ротациях. Проводит тренировки в Creative-режиме, анализирует VOD и готовит к кастомкам.</p>
+    </div>
+    <div class="coach-card">
+        <h5><i class="bi bi-bullseye text-danger"></i> Алина «Viper» – наставник по Valorant</h5>
+        <p>Radiant-ранг, бывший капитан женской команды. Обучает механике стрельбы, контролю отдачи, использованию способностей агентов и командной тактике. Помогает с настройкой кроссхейра, выбором чувствительности и разбором ошибок после матчей.</p>
+    </div>
+</section>
+
+<!-- ========= КОНТАКТЫ ========= -->
+<section id="contact" class="section container py-5">
+    <h2 class="mb-4">Контакты</h2>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <p><i class="bi bi-geo-alt"></i> г. Москва, м. Орехово, ТЦ «Орехово», 1 этаж</p>
+            <p><i class="bi bi-clock"></i> Ежедневно 10:00 – 02:00</p>
+            <p><i class="bi bi-telephone"></i> +7 495 123-45-67</p>
+            <p><i class="bi bi-envelope"></i> info@levelupclub.ru</p>
+            <div class="mt-3">
+                <a href="https://vk.com/levelupcyber" class="btn btn-outline-light me-2">ВКонтакте</a>
+                <a href="https://t.me/levelupcyber" class="btn btn-outline-light">Telegram</a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <iframe src="https://yandex.ru/map-widget/v1/?z=15&ol=biz&oid=123456" width="100%" height="250" frameborder="0"></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer class="text-center py-3">
+    © 2025 LEVEL UP Cyber Club. Проект учеников 10Б класса Школы №1520 им. Капцовых: Ибрагимов Т., Нусхаев А., Огнев П.
+</footer>
+
+<!-- ========= SCRIPTS ========= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // переключение секций
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    // калькулятор
+    function calc() {
+        const t = +document.getElementById('calcTariff').value;
+        const h = +document.getElementById('calcHours').value;
+        document.getElementById('calcResult').textContent = (t * h) + ' ₽';
+    }
+    // выбор тарифа
+    function selectTariff(name, price) {
+        document.querySelector('select[name="tariff"]').value = name;
+        document.getElementById('calcTariff').value = price;
+        calc();
+        showSection('rent');
+    }
+    // показать форму академии
+    function openAcademyForm(format) {
+        document.querySelector('select[name="aFormat"]').value = format;
+        document.getElementById('academyForm').style.display = 'block';
+    }
+    // сохранить заявки как txt
+    function saveRent(e) {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target).entries());
+        const txt = LEVEL UP Бронирование\nИмя: ${data.name}\nТелефон: ${data.phone}\nДата: ${data.date}\nТариф: ${data.tariff}\nВремя: ${data.timeStart}\nЧасы: ${data.hours}\n---\n;
+        downloadText(txt, 'bron_levelup.txt');
+        document.getElementById('rentConfirm').textContent = 'Бронь отправлена! Мы свяжемся в течение 15 мин.';
+        e.target.reset();
+    }
+    function saveAcademy(e) {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target).entries());
+        const txt = LEVEL UP Академия\nИмя: ${data.aName}\nТелефон: ${data.aPhone}\nИгра: ${data.aGame}\nФормат: ${data.aFormat}\nДата: ${data.aDate}\n---\n;
+        downloadText(txt, 'academy_levelup.txt');
+        document.getElementById('academyConfirm').textContent = 'Заявка в академию отправлена!';
+        e.target.reset();
+    }
+    function downloadText(content, fileName) {
+        const blob = new Blob([content], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = fileName; a.click();
+        URL.revokeObjectURL(url);
+    }
+    // инициализация
+    calc();
+</script>
+</body>
+</html>
